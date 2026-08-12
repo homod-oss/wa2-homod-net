@@ -1,0 +1,47 @@
+name: Quality
+
+on:
+  push:
+    branches: [main, "agent/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run backend:contract
+      - run: npm test
+      - run: npm run build
+      - run: npm run media:test
+
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+          extensions: mbstring, sqlite3, pdo_sqlite
+      - run: composer install --no-interaction --prefer-dist
+      - run: composer validate --strict --no-check-publish
+      - run: vendor/bin/pint --test
+      - run: mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache
+      - name: Run release-critical Laravel tests
+        run: |
+          php artisan test --testsuite=Unit
+          php artisan test \
+            tests/Feature/BootSmokeTest.php \
+            tests/Feature/ConfigureWasenderCommandTest.php \
+            tests/Feature/FunctionalAssistantIsolationTest.php \
+            tests/Feature/MultiCompanyIsolationTest.php \
+            tests/Feature/OrganizationFilesTest.php

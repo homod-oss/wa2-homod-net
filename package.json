@@ -1,0 +1,36 @@
+{
+  "name": "almoatamer-laravel",
+  "version": "1.6.7",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "backend:contract": "node scripts/verify-ai-backend.mjs",
+    "lint": "tsc --noEmit",
+    "media:start": "node media-service/server.mjs",
+    "media:test": "node --test media-service/test/*.node-test.mjs"
+  },
+  "dependencies": {
+    "html2canvas": "1.4.1",
+    "jspdf": "4.2.1",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "jsdom": "27.4.0",
+    "laravel-vite-plugin": "3.1.3",
+    "typescript": "5.9.3",
+    "vite": "^8.2.1",
+    "vitest": "4.1.0"
+  }
+}
